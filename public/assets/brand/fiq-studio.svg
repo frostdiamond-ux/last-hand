@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Fiq Studio">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b8"/><stop offset=".5" stop-color="#f0bc3e"/><stop offset="1" stop-color="#a86e12"/></linearGradient>
+<linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6070"/><stop offset="1" stop-color="#a8102c"/></linearGradient>
+<radialGradient id="b" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#3a1030"/><stop offset="1" stop-color="#12040c"/></radialGradient>
+</defs>
+<polygon points="100,10 178,55 178,145 100,190 22,145 22,55" fill="url(#g)"/>
+<polygon points="100,22 168,61 168,139 100,178 32,139 32,61" fill="url(#b)"/>
+<polygon points="100,30 161,65 161,135 100,170 39,135 39,65" fill="none" stroke="#f0bc3e" stroke-opacity=".35" stroke-width="1.5"/>
+<path d="M68 54 H138 L126 76 H90 V95 H122 L112 115 H90 V148 H68 Z" fill="url(#g)" stroke="#3a1c00" stroke-width="3" stroke-linejoin="round"/>
+<path d="M146 112 L158 130 L146 148 L134 130 Z" fill="url(#r)" stroke="#3a1c00" stroke-width="3" stroke-linejoin="round"/>
+<path d="M74 60 H128" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+</svg>

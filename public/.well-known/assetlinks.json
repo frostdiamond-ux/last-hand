@@ -1,0 +1,15 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.fiqstudio.lasthand",
+    "sha256_cert_fingerprints": ["B2:A2:0B:A8:18:DE:52:33:A3:28:37:B5:7E:93:34:31:DC:7E:17:DD:60:27:70:1A:69:CC:00:C0:61:DB:AB:E0"]
+  }
+},{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "app.web.gameku_60ff9_90272.twa",
+    "sha256_cert_fingerprints": ["B2:A2:0B:A8:18:DE:52:33:A3:28:37:B5:7E:93:34:31:DC:7E:17:DD:60:27:70:1A:69:CC:00:C0:61:DB:AB:E0"]
+  }
+}]
