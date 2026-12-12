@@ -87,7 +87,18 @@ export function buildTPL(cfg=CFG){
     zirah_kristal:{n:'Zirah Serpih Kristal',slot:'zirah',ic:'zirah_kristal',r:3,vit:4,hp:10,pdef:6,mdef:5,blk:3},
     celana_pemuja:{n:'Celana Jubah Pemuja',slot:'celana',ic:'celana_pemuja',r:3,int:2,vit:2,hp:7,pdef:3,mdef:4},
     busur_cermin:{n:'Busur Kaca Cermin',slot:'panah',ic:'busur_cermin',r:3,dex:4,patk:6,pen:4,crit:2,card:'bidik_cermin'},
-    pedang_prasasti:{n:'Bilah Prasasti',slot:'pedang',ic:'pedang_prasasti',r:4,patk:8,str:5,crit:3,pen:3,card:'tebas_prasasti'}
+    pedang_prasasti:{n:'Bilah Prasasti',slot:'pedang',ic:'pedang_prasasti',r:4,patk:8,str:5,crit:3,pen:3,card:'tebas_prasasti'},
+    // Chapter 5: drop Benteng Perbatasan
+    sarung_perayap:{n:'Sarung Tangan Cakar Perayap',slot:'sarung',ic:'sarung_perayap',r:3,dex:4,patk:4,pen:2,blk:1},
+    helm_prajurit:{n:'Helm Prajurit Benteng',slot:'helm',ic:'helm_prajurit',r:3,vit:4,hp:8,pdef:6,mdef:2},
+    cincin_panji:{n:'Cincin Panji Benteng',slot:'cincin',ic:'cincin_panji',r:3,int:4,matk:4,crit:3,hp:3},
+    tongkat_elang:{n:'Tongkat Sayap Elang',slot:'tongkat',ic:'tongkat_elang',r:3,int:5,matk:7,mdef:2,card:'sayap_elang'},
+    sabuk_komandan:{n:'Sabuk Komandan',slot:'sabuk',ic:'sabuk_komandan',r:3,str:2,vit:2,hp:7,pdef:3,blk:3},
+    sepatu_penjaga:{n:'Sepatu Penjaga Tembok',slot:'sepatu',ic:'sepatu_penjaga',r:3,agi:4,hp:6,pdef:3,eva:2},
+    zirah_benteng:{n:'Zirah Pelat Benteng',slot:'zirah',ic:'zirah_benteng',r:3,vit:5,hp:11,pdef:8,mdef:4,blk:3},
+    celana_benang:{n:'Celana Benang Rahmat',slot:'celana',ic:'celana_benang',r:3,int:2,vit:3,hp:8,pdef:3,mdef:5},
+    busur_ordo:{n:'Busur Panji Ordo',slot:'panah',ic:'busur_ordo',r:3,dex:5,patk:7,pen:4,crit:2,card:'bidik_ordo'},
+    pedang_rahmat:{n:'Bilah Rahmat Putih',slot:'pedang',ic:'pedang_rahmat',r:4,patk:9,str:6,crit:3,pen:3,card:'tebas_rahmat'}
   };
   // Item otomatis: 10 slot x 7 tier (Common..Immortal). Senjata (pedang/busur/tongkat) tier Rare ke atas membawa kartu khusus unik.
   SLOTS.forEach(([s])=>cfg.TA.forEach((_,t)=>{

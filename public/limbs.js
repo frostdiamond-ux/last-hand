@@ -1,7 +1,7 @@
 /* Lengan bersendi untuk Golem dan jiwa Raja Iblis (v0.9z).
    Pose mengikuti ekspresi sprite (e._f) dan dorongan aksi (kick). Tiap sendi memakai pegas, jadi ada jeda dan sedikit memantul. */
 import {lvl} from './gfx.js';
-export const BODY={golem:'golem_body',rajaiblis:'rajaiblis_body'};
+export const BODY={golem:'golem_body',rajaiblis:'rajaiblis_body',ksatria:'ksatria_body'};
 const reduce=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* golem: [bahu, siku] dalam derajat, positif = keluar */
 const G={idle:[3,2],windup:[62,48],swing:[-8,-16],atk:[48,36],cast:[34,55],release:[62,10],guard:[-12,-42],hurt:[30,28],happy:[52,56],cheer:[52,56]};
@@ -26,6 +26,24 @@ function golem(L,b){
     const x=spr(a.s,s,fast?240:75,fast?20:10,dt),y=spr(a.f,f+(dt?-a.s.v*.08:0),fast?200:60,fast?17:8,dt);
     a.up.style.transform=`rotate(${a.sd*x}deg)`;a.fo.style.transform=`rotate(${a.sd*y}deg)`;
     a.up.style.zIndex=pose==='guard'?1:'';
+  });
+}
+
+/* ksatria rahmat (v2.8.1): lengan kiri memegang pedang (bahu > siku > pergelangan, pedang ikut berputar), lengan kanan bebas (bahu > siku).
+   Pose = [bahu, siku, pergelangan] derajat; positif = keluar dari badan. Jumlah sudut ketiganya menentukan kemiringan bilah (positif = condong ke belakang, negatif = menebas ke depan). */
+const KL={idle:[4,3,0],windup:[34,20,16],swing:[-8,-26,-52],atk:[12,8,-24],cast:[24,38,6],release:[-6,-14,-40],guard:[-18,-52,26],hurt:[28,26,22],happy:[72,12,-44],cheer:[72,12,-44]};
+const KR={idle:[4,6],windup:[44,30],swing:[-12,-22],atk:[16,12],cast:[70,44],release:[56,12],guard:[-22,-62],hurt:[32,32],happy:[150,24],cheer:[150,24]};
+function knight(L,b){
+  const mkA=(n,sd,o1,o2,o3)=>{const up=div(b,o1);pic(up,'ksatria_up'+n);const fo=div(up,o2);pic(fo,'ksatria_fore'+n);let sw=null;if(o3){sw=div(fo,o3);pic(sw,'ksatria_sword')}
+    return{sd,up,fo,sw,s:S(4),f:S(3),w:S(0)}};
+  const A=[mkA('R',-1,'68.1% 46.9%','76.6% 62.8%'),mkA('L',1,'31.9% 46.9%','23.4% 62.8%','17.5% 81.3%')];
+  L.draw=(pose,t,dt)=>A.forEach((a,i)=>{
+    const P=(i?KL:KR)[pose]||(i?KL:KR).idle;let [s,f,w]=P;w=w||0;
+    if(dt&&(pose==='idle'||pose==='talk')){const ph=t*1.4+i*1.7;s+=2.2*Math.sin(ph);f+=3*Math.sin(ph-.8);w+=i?2.5*Math.sin(ph-1.4):0;if(pose==='talk'&&!i){s+=22;f+=30+10*Math.sin(t*7)}}
+    const fast=pose==='swing'||pose==='release';
+    const x=spr(a.s,s,fast?260:80,fast?21:10,dt),y=spr(a.f,f,fast?230:70,fast?19:9,dt);
+    a.up.style.transform=`rotate(${a.sd*x}deg)`;a.fo.style.transform=`rotate(${a.sd*y}deg)`;
+    if(a.sw){const z=spr(a.w,w,fast?300:90,fast?22:10,dt);a.sw.style.transform=`rotate(${a.sd*z}deg)`}
   });
 }
 
@@ -85,7 +103,7 @@ function demon(L,b){
 export function limbs(e){
   const b=e.querySelector('.bw');if(!b||!BODY[e._k])return;
   const L={e,t:Math.random()*9,act:null,until:0};
-  (e._k==='golem'?golem:demon)(L,b);
+  (e._k==='golem'?golem:e._k==='ksatria'?knight:demon)(L,b);
   e._limb=L;L.draw('idle',L.t,0);set.add(L);
   if(!raf)raf=requestAnimationFrame(tick);
 }

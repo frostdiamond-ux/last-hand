@@ -250,13 +250,15 @@ export const MAINQ=[
 export const ensureQ=(S,d)=>{if(!S.q||S.q.d!==d)S.q={d,win:0,afk:0,gacha:0,enh:0,cl:[],bonus:0};return S.q};
 const R2=['serigala','gagak','ular','babi','sawah','penjarah','anjing','pemanah','perisai','ketua'];   // stage Wilayah 2 (Chapter 2)
 const R3=['rusa','kunang','akar','beruang','bayangan','serkabut','burhan','panbay','pohon','rimba'];   // stage Wilayah 3 (Chapter 3)
+const R5=['pemecah','perayap','penombak','elang','pelontar','anjingbatu','apiroh','boneka','pengikut','ksatria'];   // stage Wilayah 5 (Chapter 5)
 const R4=['kalajeng','gargoyle','bisik','lentera','kitab','jasad','kristal','pemuja','cermin','prasasti'];   // stage Wilayah 4 (Chapter 4)
 const cnt=(S,f)=>Object.entries(S.stars||{}).filter(([k])=>f(k)).reduce((a,[,v])=>a+v.filter(Boolean).length,0);
-export const starsOf=S=>cnt(S,k=>!R2.includes(k)&&!R3.includes(k)&&!R4.includes(k));   // v2.1: misi bintang Wilayah 1 hanya menghitung Wilayah 1
+export const starsOf=S=>cnt(S,k=>!R2.includes(k)&&!R3.includes(k)&&!R4.includes(k)&&!R5.includes(k));   // v2.1: misi bintang Wilayah 1 hanya menghitung Wilayah 1
 export const starsOf2=S=>cnt(S,k=>R2.includes(k));
 export const starsOf3=S=>cnt(S,k=>R3.includes(k));
 export const starsOf4=S=>cnt(S,k=>R4.includes(k));
-export const qVal=(S,k)=>k==='stage'?S.stage||0:k==='lv'?S.lv||1:k==='stars'?starsOf(S):k==='stars2'?starsOf2(S):k==='stars3'?starsOf3(S):k==='stars4'?starsOf4(S):k==='gear'?Math.max(0,...(S.bag||[]).map(i=>i.lv||0)):0;
+export const starsOf5=S=>cnt(S,k=>R5.includes(k));
+export const qVal=(S,k)=>k==='stage'?S.stage||0:k==='lv'?S.lv||1:k==='stars'?starsOf(S):k==='stars2'?starsOf2(S):k==='stars3'?starsOf3(S):k==='stars4'?starsOf4(S):k==='stars5'?starsOf5(S):k==='gear'?Math.max(0,...(S.bag||[]).map(i=>i.lv||0)):0;
 
 /* ---------- AFK ---------- */
 export const AFK_MAX=8*3600*1000,AFK_MIN=60*1000,AFK_MAX2=12*3600*1000;
@@ -867,4 +869,214 @@ MAINQ.push(
   {id:'m16',n:'Lewati Aula Berbisik',k:'stage',v:33,r:{gold:480,dia:24,batu:5}},
   {id:'m17',n:'Kalahkan Penjaga Prasasti',k:'stage',v:40,r:{gold:800,dia:50,batu:8}},
   {id:'m18',n:'Raih semua 30 bintang Wilayah 4',k:'stars4',v:30,r:{dia:70,batu:12}}
+);
+
+/* ---------- Chapter 5: Benteng Terakhir (naskah bab 9). Wilayah 5, stage 41-50. ----------
+   Kelompok (MC, Eira, Kael, Mira) tiba di benteng perbatasan yang diserang makhluk dari reruntuhan. Tidak ada rekan baru.
+   Pilihan: stage 41 (fate c5_komandan, jawaban kepada Komandan) dan stage 48 (fate c5_benang, setelah Mira menemukan Benang Rahmat).
+   Bos: Ksatria Rahmat dari Ordo Solenne, pemburu pembawa Rahmat Kosong. Penutup: kelompok kini diburu sebagian Ordo Solenne. */
+Object.assign(PRE,{
+  pemecah:[
+    {bg:'btgerbang'},
+    [null,'Chapter 5: Benteng Terakhir.'],
+    [null,'Salinan prasasti di tas Mira membawa kelompok keluar dari reruntuhan, melewati dataran berbatu, sampai ke benteng perbatasan. Panji birunya robek, asap hitam naik dari balik tembok, dan makhluk-makhluk batu bergurat teal merayap keluar dari arah reruntuhan.'],
+    ['Mira','Itu penjaga-penjaga reruntuhan. Mereka tidak seharusnya bisa keluar sejauh ini.'],
+    ['Eira','Mereka mengikuti kita?'],
+    ['Mira','Atau kita membangunkan sesuatu yang lebih besar dari perkiraanku.'],
+    [null,'Di atas parapet, prajurit kerajaan berjuang menahan serangan. Seorang pria berzirah baja dengan bekas luka di pipi turun dari tembok dan menghadang jalan kelompok.'],
+    ['Komandan','Siapa kalian?'],
+    ['{n}','Orang yang bisa membantu.'],
+    ['Komandan','Kami tidak menerima bantuan dari orang tak dikenal.'],
+    {bg:'btgerbang',cap:'Komandan menatapmu. Di belakangnya, gerbang benteng berderak diterpa hantaman.',who:'komandan',side:'r',obj:['crest'],ico:['swords','crest','qmark'],choice:[
+      ['Kami tidak minta izin',{kael:1,sh:1,fate:['c5_komandan','Menolak menunggu izin Komandan dan langsung maju membantu benteng.']},[
+        ['{n}','Kami tidak minta izin. Kami hanya tidak mau menonton kalian mati.'],
+        ['Komandan','Berani sekali bicara begitu di bawah serangan.'],
+        ['Kael','Dia memang begitu. Biasakan saja.']]],
+      ['Kami tidak minta imbalan',{eira:1,fate:['c5_komandan','Menawarkan bantuan tanpa imbalan kepada Komandan.']},[
+        ['{n}','Kami tidak menuntut apa pun. Hanya izin berdiri di sisi tembok.'],
+        ['Eira','Kami cuma ingin membantu, Komandan. Itu saja.'],
+        ['Komandan','Kata-kata manis tidak menahan gerbang.']]],
+      ['Biarkan tindakanku yang menjawab',{mira:1,fate:['c5_komandan','Menjawab keraguan Komandan dengan janji untuk membuktikannya lewat tindakan.']},[
+        ['{n}','Kalau begitu biarkan tindakanku yang menjawab.'],
+        ['Komandan','Bukti? Di tengah serangan?'],
+        ['Mira','Tidak ada waktu yang lebih jujur untuk membuktikan sesuatu.']]]
+    ]},
+    ['Kael','Kalau begitu, nikmati saja serangannya.'],
+    ['Eira','Kael!'],
+    [null,'Dentum keras mengguncang gerbang. Daun gerbang retak, dan seekor pendobrak batu bertanduk menyeruduk masuk.'],
+    ['Raja Iblis','Perdebatan yang indah. Sayang gerbangnya tidak ikut mendengarkan.','happy'],
+    [null,'Gerbang benteng mulai runtuh. {n} dan kelompoknya maju membantu para prajurit.']
+  ],
+  perayap:[
+    {bg:'bttembok'},
+    [null,'Pendobrak gerbang jatuh, tetapi serangan belum selesai. Di sepanjang tembok utara, makhluk berkaki banyak merayap naik, cakarnya mencengkeram celah batu.'],
+    ['Eira','Mereka memanjat! Prajurit di atas sana tidak melihatnya!'],
+    ['Kael','Aku naik duluan. Kalian jaga bawah.'],
+    ['Komandan','Kau! Panah di dinding utara habis. Ada persediaan di menara jaga.'],
+    ['Kael','Kau baru saja memberiku perintah?'],
+    ['Komandan','Ya. Kau keberatan?'],
+    ['Kael','...Tidak. Hanya belum terbiasa.']
+  ],
+  penombak:[
+    {bg:'bttembok'},
+    [null,'Menara jaga di sudut tembok dikuasai patung-patung prajurit batu bertombak. Mata mereka menyala teal, bergerak serempak seperti satu pikiran.'],
+    ['Mira','Ukirannya sama dengan di reruntuhan. Lingkaran dengan garis silang.'],
+    ['{n}','Seseorang mengirim mereka ke sini.'],
+    ['Raja Iblis','Atau sesuatu yang sangat ingin kau berhenti di tempat ini.'],
+    ['Eira','Lebih baik jangan berhenti. Mereka sudah menombak ke arah kita!']
+  ],
+  elang:[
+    {bg:'btbarak'},
+    [null,'Atap barak berguncang. Dari balik cerobong asap, makhluk bersayap batu menukik, cakarnya merobek genting merah.'],
+    ['Komandan','Prajuritku masih di dalam barak! Jangan sampai atapnya runtuh!'],
+    ['Eira','Aku urus yang terbang. Kau urus yang di bawah.'],
+    ['{n}','Aku tidak biasa dikasih perintah.'],
+    ['Eira','Biasakan saja.'],
+    ['Raja Iblis','Dua orang bossy di satu kelompok. Menyenangkan melihatnya.','happy']
+  ],
+  pelontar:[
+    {bg:'bthalaman'},
+    [null,'Halaman latihan sudah berubah jadi medan perang. Golem retak dengan lengan sebesar balok melontarkan bongkahan batu ke arah barak dan gudang.'],
+    ['Komandan','Pelontar itu menyerang dari dalam benteng! Bagaimana bisa mereka masuk sejauh ini?'],
+    ['Mira','Mereka tidak masuk lewat gerbang. Mereka muncul dari bawah tanah.'],
+    ['Kael','Jadi ada jalan dari reruntuhan sampai ke jantung benteng?'],
+    ['Mira','Lebih tepatnya, ada sesuatu yang menghubungkan keduanya.']
+  ],
+  anjingbatu:[
+    {bg:'bthalaman'},
+    [null,'Gudang senjata menyala teal dari celah pintu. Dari dalamnya terdengar geraman dan benturan logam.'],
+    ['Eira','Aku dengar sesuatu yang bukan prajurit.'],
+    [null,'Pintu gudang terpental. Sekawanan anjing batu bergigi retak melompat keluar, cakarnya meninggalkan goresan di tanah.'],
+    ['Kael','Mereka berburu dalam kelompok. Aku kenal cara bergerak seperti itu.'],
+    ['{n}','Kau berburu dengan cara yang sama?'],
+    ['Kael','Aku tidak pernah secerewet itu.']
+  ],
+  apiroh:[
+    {bg:'btkomando'},
+    [null,'Ruang komando di tengah benteng hampir hancur. Meja peta terbalik, panji robek, dan di tengah ruangan melayang roh api teal di dalam helm ksatria yang kosong.'],
+    ['Komandan','Itu... helm kapten pertamaku. Dia gugur sepuluh tahun lalu.'],
+    ['Mira','Roh penjaga. Sisa penghuni lama yang menolak padam. Biasanya mereka tenang.'],
+    ['Komandan','Biasanya. Tapi malam ini ada yang membangunkan semuanya.'],
+    ['{n}','Siapa yang membangunkan mereka?'],
+    ['Raja Iblis','Pertanyaan itu pasti dijawab sebentar lagi. Atau setelah kita memadamkan ini.']
+  ],
+  boneka:[
+    {bg:'btkomando'},
+    [null,'Di ruang catatan di belakang ruang komando, rak-rak berisi gulungan perintah berserakan. Boneka kayu setinggi manusia berdiri di antaranya, benang-benang cahaya keemasan tergantung dari langit-langit yang tidak ada.'],
+    ['Mira','Benang. Benang cahaya. Aku pernah membaca tentang ini di catatan yang dirobek.'],
+    ['Kael','Itu boneka. Siapa yang menggerakkan boneka sebesar itu?'],
+    ['Mira','Bukan siapa. Apa.'],
+    [null,'Boneka itu menoleh. Benang di punggungnya menegang, dan tangannya terangkat seperti ditarik dari atas.']
+  ],
+  pengikut:[
+    {bg:'btgerbang'},
+    [null,'Pertempuran mereda. Kelompok bersiap meninggalkan benteng lewat gerbang selatan ketika sekelompok orang berjubah putih berbaris keluar dari kabut, gada bercahaya di tangan mereka.'],
+    ['Mira','Jubah putih dengan sulaman emas. Itu pengikut Ordo Solenne.'],
+    ['Eira','Mereka datang membantu benteng?'],
+    ['Pengikut','Kami datang menjemput yang terhubung tanpa benang.'],
+    ['{n}','Tanpa benang?'],
+    ['Raja Iblis','Dia membicarakanmu, Yang Mulia. Dan kurasa dia tidak sendiri.']
+  ],
+  ksatria:[
+    {bg:'btlapangan'},
+    [null,'Sebelum kelompok meninggalkan benteng, lonceng berbunyi tiga kali. Prajurit yang tersisa mundur ke tepi lapangan. Seorang ksatria berzirah putih dan emas berjalan di tengah barisan Ordo, pedang besarnya menyeret garis cahaya di tanah.'],
+    ['Ksatria','Atas nama Ordo Solenne, serahkan orang yang membawa Rahmat Kosong.'],
+    ['{n}','Kalau aku menolak?'],
+    ['Ksatria','Kalau begitu, kami akan mengambilnya.'],
+    ['Eira','Dia bahkan belum melakukan apa pun!'],
+    ['Ksatria','Keberadaan tanpa Rahmat adalah penyimpangan.'],
+    ['Komandan','Kalian membawa orang yang menyelamatkan bentengku. Aku tidak akan menyerahkannya.'],
+    ['Ksatria','Komandan, surat perintah ini bertanda kuil. Jangan membuat bentengmu jadi musuh Ordo.'],
+    ['{n}','Kalau begitu, datang dan ambil sendiri.'],
+    ['Raja Iblis','Dan akhirnya mereka menyebut alasannya. Bagus. Aku suka musuh yang jujur.']
+  ]
+});
+Object.assign(POST,{
+  pemecah:[
+    {bg:'btgerbang'},
+    [null,'Pendobrak gerbang runtuh menjadi tumpukan batu bergurat teal yang meredup. Daun gerbang yang retak bertahan, hanya sedikit tergores.'],
+    {when:['c5_komandan','Menolak'],yes:[
+      ['Komandan','Kau tidak menunggu izinku. ...Lain kali, setidaknya beri aba-aba.'],
+      ['{n}','Lain kali, jawab lebih cepat.']
+    ]},
+    {when:['c5_komandan','tanpa imbalan'],yes:[
+      ['Komandan','Tanpa imbalan. Aku sudah lama tidak mendengar kata itu dari orang asing.'],
+      ['Eira','Kami memang tidak meminta apa-apa.']
+    ]},
+    {when:['c5_komandan','tindakan'],yes:[
+      ['Komandan','Kau bilang tindakanmu yang menjawab. Baiklah, jawabanmu baru separuh. Lanjutkan.'],
+      ['Mira','Kami bahkan belum selesai.']
+    ]}
+  ],
+  anjingbatu:[
+    {bg:'bthalaman'},
+    [null,'Anjing batu terakhir tumbang. Di halaman, para prajurit yang tersisa berdiri tegak, napas terengah, menatap kelompok itu dengan pandangan yang berbeda dari sebelumnya.'],
+    ['Komandan','Kalian menyelamatkan benteng ini. Aku berutang pada kalian.'],
+    ['{n}','Kalau begitu, beri tahu siapa yang memerintahkan pengiriman monster ke wilayah ini.'],
+    ['Komandan','Aku tidak tahu. Tapi perintah penyerangan yang kami terima memakai lambang kuil.'],
+    ['Mira','Kuil Solenne?'],
+    ['Komandan','Ya.'],
+    ['Raja Iblis','Sepertinya dewa kita tidak sesuci yang mereka ceritakan.'],
+    ['Kael','Dewa kita? Kau bicara seolah-olah kau pernah berdoa kepadanya.'],
+    ['Raja Iblis','Pernah. Lama sekali. Dan jawabannya selalu sama: diam.']
+  ],
+  boneka:[
+    {bg:'btkomando'},
+    [null,'Boneka kayu itu jatuh. Benang-benang cahayanya putus satu per satu, lalu padam seperti debu yang tertiup angin.'],
+    ['Mira','Aku menemukan catatan pada perlengkapan para prajurit. Ada simbol yang sama dengan ukiran reruntuhan.'],
+    ['{n}','Simbol yang mengarah ke langit?'],
+    ['Mira','Benar. Sepertinya setiap orang yang menerima Rahmat terhubung dengan sumber yang sama.'],
+    ['Kael','Jadi kekuatan mereka bukan sepenuhnya milik sendiri?'],
+    ['Mira','Belum bisa kupastikan. Tapi ada sesuatu yang mengalir masuk dan keluar dari tubuh mereka.'],
+    ['Eira','Kalau begitu, siapa yang mengendalikan aliran itu?'],
+    ['Raja Iblis','Kau sudah tahu jawabannya.'],
+    ['{n}','Solenne.'],
+    {bg:'btkomando',cap:'Mira menunjukkan gulungan dengan benang emas yang ditarik ke arah langit. Semua menoleh padamu.',who:'mira',side:'r',obj:['sigil'],ico:['crest','crown','qmark'],choice:[
+      ['Berarti aku justru bebas',{mira:1,sh:-1,fate:['c5_benang','Menyimpulkan bahwa Rahmat Kosong berarti dirinya tidak terikat benang Solenne.']},[
+        ['{n}','Kalau semua orang tersambung ke benang itu, berarti aku satu-satunya yang tidak.'],
+        ['Mira','...Dan itu mungkin alasan Ordo memburumu. Kau tidak bisa ditarik.'],
+        ['Eira','Atau tidak bisa dikendalikan.']]],
+      ['Aku ingin tahu ujungnya',{mira:1,eira:1,fate:['c5_benang','Ingin menelusuri ke mana benang Rahmat itu berujung.']},[
+        ['{n}','Aku ingin tahu ke mana benang itu berujung.'],
+        ['Mira','Aku juga. Dan itu tidak akan tenang.'],
+        ['Eira','Kita ikuti saja. Bersama.']]],
+      ['Siapa pun yang memegangnya, kupotong',{kael:1,sh:1,fate:['c5_benang','Bersumpah akan memotong benang Rahmat dari siapa pun yang memegangnya.']},[
+        ['{n}','Siapa pun yang memegang benang itu, aku potong.'],
+        ['Kael','Itu baru rencana yang aku bisa ikuti.'],
+        ['Raja Iblis','Akhirnya. Seseorang bicara bahasaku.','happy']]]
+    ]},
+    ['Raja Iblis','Satu hal yang pasti: benang sebanyak itu tidak mungkin dipegang satu tangan. Atau satu dewa saja.']
+  ],
+  ksatria:[
+    {bg:'btlapangan'},
+    [null,'Ksatria Rahmat berlutut, pedang besarnya menancap di tanah. Cahaya emas di zirahnya meredup, dan benang-benang tipis di punggungnya putus satu demi satu.'],
+    ['Ksatria','Tidak... mungkin. Benangku... tidak bisa ditarik kembali.'],
+    ['Eira','Dia... tidak apa-apa?'],
+    ['Mira','Benangnya terputus. Rahmat di tubuhnya ikut hilang.'],
+    ['Ksatria','Kalian tidak mengerti. Tanpa benang, kami tidak punya apa-apa.'],
+    ['{n}','Kalian punya diri sendiri.'],
+    ['Ksatria','Itu... bukan apa-apa.'],
+    {when:['c5_benang','bebas'],yes:[
+      ['Ksatria','Kau yang tidak punya benang. Kau yang tidak bisa ditarik. Mereka akan menganggapmu ancaman, bukan manusia.'],
+      ['{n}','Mereka sudah menganggapku begitu sejak aku lahir.']
+    ]},
+    {when:['c5_benang','ujungnya'],yes:[
+      ['Mira','Katakan, ke mana benang itu berujung?'],
+      ['Ksatria','Langit. Hanya itu yang kutahu. Dan di sana... ada seseorang yang tersenyum.']
+    ]},
+    {when:['c5_benang','potong'],yes:[
+      ['Kael','Dia bilang ada yang memegang ujungnya. Berarti kita punya sasaran.'],
+      ['Ksatria','Memotongnya tidak akan semudah mematahkan pedangku.']
+    ]},
+    [null,'Ordo menarik mundur sisa pasukannya, membawa ksatria mereka yang goyah. Komandan menutup gerbang selatan dan menatap kelompok itu dengan pandangan yang lebih berat dari sebelumnya.'],
+    ['Komandan','Kalian aman di sini malam ini. Tapi besok, kabar ini akan sampai ke setiap benteng dan kota di perbatasan.'],
+    ['Eira','Kita sudah diburu, bukan?'],
+    ['Raja Iblis','Resmi. Kau sekarang punya pemburu pertama, Yang Mulia.','happy'],
+    [null,'Chapter 5 selesai. Kelompok kini diburu sebagian Ordo Solenne. Kabar tentang pembawa Rahmat Kosong mulai menyebar.']
+  ]
+});
+MAINQ.push(
+  {id:'m19',n:'Lewati Ruang Komando',k:'stage',v:47,r:{gold:560,dia:30,batu:6}},
+  {id:'m20',n:'Kalahkan Ksatria Rahmat',k:'stage',v:50,r:{gold:900,dia:60,batu:10}},
+  {id:'m21',n:'Raih semua 30 bintang Wilayah 5',k:'stars5',v:30,r:{dia:80,batu:14}}
 );

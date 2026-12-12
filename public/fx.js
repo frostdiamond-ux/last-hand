@@ -473,3 +473,36 @@ export async function cutIn(k,who){
   const fl=mk(`left:0;top:0;width:${W}px;height:${H}px;background:${gl};z-index:31`);an(fl,[{opacity:.55},{opacity:0}],{duration:240,fill:'forwards'});
   sfx(imm?'boom':'puff');await sleep(T-80);ov.remove();fl.remove();
 }
+
+/* ---------- v2.8.1: efek untuk 3 kartu senjata Chapter 5 (Sayap Elang, Bidikan Ordo, Tebasan Rahmat) ---------- */
+Object.assign(A,{
+  // Sayap Elang: dua kepakan sayap batu menyapu menyilang, bulu batu berhamburan, hembusan angin teal
+  wingslash:async(a,d,i)=>{sfx('whoosh');const f=front(a,d);
+    ring(f.x,f.y,{col:'#bff4ea',size:150,w:4,from:.5,dur:360});
+    slash(d.x,d.y,{ang:-32,len:340,w:20,col:'#eefcf8',glow:'#6ae8d0',dur:320});
+    slash(d.x,d.y,{ang:-32,len:260,w:9,col:'#6ae8d0',glow:'#2a9a88',dur:320,at:40});
+    await sleep(170);sfx('slash');
+    slash(d.x,d.y,{ang:34,len:320,w:16,col:'#eefcf8',glow:'#6ae8d0',dur:300});
+    for(let k=0;k<6;k++)fly({x:d.x-60,y:d.y+rnd(-30,30)},{x:d.x+rnd(40,150),y:d.y+rnd(-110,70)},{w:30,h:11,css:'background:linear-gradient(90deg,#8a8a9200,#c9c9d4);border-radius:50%;box-shadow:0 0 8px #6ae8d0',dur:420+k*50,arc:rnd(-50,50),spin:rnd(-200,200),at:k*40});
+    glow(d.x,d.y,{col:'#6ae8d0',size:210,dur:480});burst(d.x,d.y,{n:10,col:'#bff4ea',dist:100,size:7});shake(4,180);await sleep(120)},
+  // Bidikan Ordo: panah cahaya emas, saat kena muncul simbol silang Ordo dan tiang cahaya tipis
+  orderarrow:async(a,d)=>{sfx('arrow');
+    ring(front(a,d).x,front(a,d).y,{col:'#ffe08a',size:110,w:3,from:1.4,dur:300});
+    await fly(front(a,d),d,{w:110,h:13,css:arrowCss+';box-shadow:0 0 20px #ffe08a;filter:drop-shadow(0 0 8px #ffe08a) brightness(1.25)',dur:290,ease:'ease-in'});
+    sfx('arrowhit');sfx('holy');beam(d.x,d.y,{col:'#ffe9a0',w:46,dur:520});
+    slash(d.x,d.y,{ang:45,len:170,w:9,col:'#fff6d0',glow:'#e8c25a',dur:300});slash(d.x,d.y,{ang:-45,len:170,w:9,col:'#fff6d0',glow:'#e8c25a',dur:300});
+    ring(d.x,d.y,{col:'#ffe08a',size:150,w:4,dur:420});glow(d.x,d.y,{col:'#ffd870',size:190,dur:420});
+    rise(d.x,d.y+d.h*.2,{col:'#ffe9a0',n:8,dist:90,size:7});shake(3,150);await sleep(100)},
+  // Tebasan Rahmat: bulan sabit putih-emas besar, tiang cahaya dari langit, benang cahaya putus
+  rahmatslash:async(a,d)=>{sfx('heavy');
+    glow(d.x,d.y,{col:'#fff2c0',size:260,dur:520,peak:.6});beam(d.x,d.y,{col:'#fff2a8',w:90,dur:640});
+    await sleep(130);
+    slash(d.x,d.y,{ang:-40,len:380,w:26,col:'#ffffff',glow:'#e8c25a',dur:360});
+    slash(d.x,d.y,{ang:-40,len:300,w:12,col:'#ffe08a',glow:'#a8842a',dur:360,at:40});
+    await sleep(190);sfx('slash');
+    slash(d.x,d.y,{ang:38,len:340,w:18,col:'#fff6d0',glow:'#e8c25a',dur:320});
+    for(let k=0;k<5;k++)bolt({x:d.x+(k-2)*46,y:d.y-300},{x:d.x+(k-2)*46+rnd(-14,14),y:d.y+rnd(-20,30)},{col:'#ffe08a',w:2,segs:5,jit:8,at:k*50});
+    ring(d.x,d.y,{col:'#ffe08a',size:240,w:6,dur:520});ring(d.x,d.y,{col:'#fff',size:150,w:3,at:90});
+    burst(d.x,d.y,{n:16,col:'#ffe9a0',dist:140,size:8});shake(10,320);await sleep(120)}
+});
+Object.assign(CFX,{sayap_elang:{a:'wingslash',c:'focus'},bidik_ordo:{a:'orderarrow'},tebas_rahmat:{a:'rahmatslash',h:'goldheal'}});

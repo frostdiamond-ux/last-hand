@@ -1,7 +1,7 @@
 import {EVO,EVO_COST,EVO_FUSE,EVO_LV} from './data.js';
 import {nameScene,lightScene,cryScene,growScene,ask,ABOUT,LOG} from './extra.js';
 import {REKAN} from './data.js';
-import {CARDS,START_DECK,REWARDS,PROLOG_DECK,FOES,STAGES,REGION,REGIONS,CHESTS2,CHESTS3,CHESTS4,CHESTS2_OLD,PROLOG,BABAK1,CHESTS,BUNDLE,SHOPP,FORGE,DMAX,DMIN,SPL,GACHA,FOEFX,dupGold,CRAR,CMAP,STX,ENERGI,SISA_BLOK,TRAIT,trLine,GAYA,RES_AT,KOMBO,resOf,resTxt} from './data.js';
+import {CARDS,START_DECK,REWARDS,PROLOG_DECK,FOES,STAGES,REGION,REGIONS,CHESTS2,CHESTS3,CHESTS4,CHESTS5,CHESTS2_OLD,PROLOG,BABAK1,CHESTS,BUNDLE,SHOPP,FORGE,DMAX,DMIN,SPL,GACHA,FOEFX,dupGold,CRAR,CMAP,STX,ENERGI,SISA_BLOK,TRAIT,trLine,GAYA,RES_AT,KOMBO,resOf,resTxt} from './data.js';
 import {TPL,RAR,SLOTS,SIC,MAXLV,START_ITEMS,gid,SEC,SK,statOf,ATTRK,rollItem,rollAx,rollEf,istatOf,gearFx,expandEf,EFD,SETS,SETK,RING_CAP} from './items.js';
 import {AT,derive,isMagic,defMul,ATTR_MAX,CAP,perkOf,PERKS,PERK_AT,BAL} from './rpg.js';
 import {cfg,saveCfg,apply as applyAudio,unlock,sfx,music,silence} from './audio.js';
@@ -15,7 +15,7 @@ import {kingUltimate,kingAbort,kingDmg,KMAX} from './king.js';
 import {sprite,setFace,talk,autoBlink,clearFaces,hydrate,faceFiles} from './sprite.js';
 import * as Act from './act.js';
 import {DAILY_ALT,afkCap,BABAK2,PRE,POST,AWAKEN,DAILY,DAILY_ALL,MAINQ,SH_NAME,shTier,relLabel,ensureQ,qVal,afkRate,afkEl,afkRoll,afkText,afkLetter,whisper,AFK_MAX,AFK_MIN,fmtT} from './story2.js';
-const VER='v2.7.6';
+const VER='v2.8.1';
 const app=document.getElementById('app'),KEY='lhdk02',OLD='lhdk01',$=s=>app.querySelector(s);
 let S=null,BG='title';
 try{S=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem(OLD))}catch(e){}
@@ -25,7 +25,7 @@ const nm=()=>(S&&S.name)||'Kael',T=s=>s.replace(/\{n\}/g,nm());
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const wait=ms=>new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion:reduce)').matches?40:ms));
 const mc=()=>S&&S.g==='f'?(S.exiled?'mc_f2':'mc_f'):(S.exiled?'mc_m2':'mc_m');   // setelah diasingkan: tanpa jubah kerajaan, pakaian santai
-const WHO={'Malzereth':'malzereth','Aurelian':'aurelian','Lord Dorian':'dorian','Raja Dorian':'dorian','Lady Seraphine':'seraphine','Lucien':'lucien','Pendeta':'pendeta','Guru Sihir':'gurusihir','Pengawal':'pengawal','Raja Iblis':'rajaiblis','Penjaga Gua Sunyi':'penjaga','Golem Penjaga Gerbang':'golem','Eira':'eira','Kael':'kael','Penjaga Hutan':'rimba','Mira':'mira','Penjaga Prasasti':'prasasti','Pemuja':'pemuja'};
+const WHO={'Malzereth':'malzereth','Aurelian':'aurelian','Lord Dorian':'dorian','Raja Dorian':'dorian','Lady Seraphine':'seraphine','Lucien':'lucien','Pendeta':'pendeta','Guru Sihir':'gurusihir','Pengawal':'pengawal','Raja Iblis':'rajaiblis','Penjaga Gua Sunyi':'penjaga','Golem Penjaga Gerbang':'golem','Eira':'eira','Kael':'kael','Penjaga Hutan':'rimba','Mira':'mira','Penjaga Prasasti':'prasasti','Pemuja':'pemuja','Komandan':'komandan','Ksatria':'ksatria','Ksatria Rahmat':'ksatria'};
 const img=(k,c='')=>`<img class="${c}" src="assets/chars/${k}.png" alt="">`;
 let scene='ui';   // ui | story | battle (hapus progres hanya boleh di ui)
 let LASTBG=null;let NB=null;const MBG=['karakter','dek','dungeon','tempa','toko','gacha','quest'];
@@ -44,12 +44,12 @@ const show=(h,bg,sc='ui')=>{if(NB&&sc==='ui'&&(!bg||bg==='cave'))bg=NB;NB=null;i
 const THRONE='<svg class="throne" viewBox="0 0 300 420" aria-hidden="true"><path d="M20 420V150L50 60l40 30 30-60 40 50 40-50 30 60 40-30 20 70v270z" fill="#1b1a2c" stroke="#0a0a16" stroke-width="6" stroke-linejoin="round"/><path d="M70 420V200h160v220z" fill="#2a2840"/><path d="M50 60l30 150M250 60l-30 150M150 40v170" stroke="#3a3858" stroke-width="5" fill="none"/><path d="M20 330h260" stroke="#0a0a16" stroke-width="6"/><path d="M110 120l40-30 40 30-40 40z" fill="#a02040" opacity=".8"/></svg>';
 const spx=(k,c='')=>`<div class="spx ${c}" data-k="${k}"></div>`;
 const LOGO='<img class="lgo" src="assets/logo.png" alt="Last Hand of the Demon King">';
-const MON=['rusa','kunang','akar','beruang','bayangan','serkabut','burhan','panbay','pohon','rimba','kalajeng','gargoyle','bisik','lentera','kitab','jasad','kristal','pemuja','cermin','prasasti','serigala','gagak','ular','babi','sawah','penjarah','anjing','pemanah','perisai','ketua','eira','kelelawar','tikus','goblin','jamur','lendir','laba','kerangka','goblin2','golem','penjaga'];
+const MON=['rusa','kunang','akar','beruang','bayangan','serkabut','burhan','panbay','pohon','rimba','kalajeng','gargoyle','bisik','lentera','kitab','jasad','kristal','pemuja','cermin','prasasti','pemecah','perayap','penombak','elang','pelontar','anjingbatu','apiroh','boneka','pengikut','ksatria','komandan','serigala','gagak','ular','babi','sawah','penjarah','anjing','pemanah','perisai','ketua','eira','kelelawar','tikus','goblin','jamur','lendir','laba','kerangka','goblin2','golem','penjaga'];
 const UIK=['atk_stab','atk_punch','atk_bite','atk_arrow','atk_magic','gear','info','log','gacha','gold','diamond','exp','star','star_off','lock','check','cross','play','back','hp','atk','blk','str','int','vit','agi','dex','pack','char','shop','forge','deck','maze','quest','ad','gift','up','bolt','trash','tiket',...[0,1,2,3,4].flatMap(i=>[`chest${i}`,`chest${i}o`])];
 const TO=(p,ms)=>Promise.race([Promise.resolve(p),new Promise(r=>setTimeout(r,ms))]);   // penjaga: animasi yang macet tidak boleh membekukan game
 const FLIPFOE=new Set(['rusa','serkabut']);
 const EPROP=new Set(['goblin','goblin2','penjaga','rimba','kerangka','aurelian']);
-const ASSETS=['bg_title.png','bg_karakter.png','bg_dek.png','bg_dungeon.png','bg_tempa.png','bg_toko.png','bg_gacha.png','bg_quest.png','bg_manor.png','bg_cave.png','bg_gereja.png','bg_map.png',...['karung','rebut','desa','crest','simpan','danau','gerbang','duduk','duel','pergi','jalan','puncak','singgasana','alun','asterfall','simbol','taman','latihan','balkon','kembang','map2','padang','ladang','desarusak','gerbangdesa','sungai','balai','hutan','kabut','posjaga','altar','rimba','map3','ruin','ukiran','lentera','perpus','makam','kristal','prasasti','reruntuhan','map4'].map(n=>`bg_${n}.png`),'brand/fiq-studio.svg','logo.png',...faceFiles(),...['sword','bow','bowdraw','wand','shield','rune','target','arrow','spear','shield_g','kael_bow','rspear'].map(k=>`props/${k}.png`),
+const ASSETS=['bg_title.png','bg_karakter.png','bg_dek.png','bg_dungeon.png','bg_tempa.png','bg_toko.png','bg_gacha.png','bg_quest.png','bg_manor.png','bg_cave.png','bg_gereja.png','bg_map.png',...['karung','rebut','desa','crest','simpan','danau','gerbang','duduk','duel','pergi','jalan','puncak','singgasana','alun','asterfall','simbol','taman','latihan','balkon','kembang','map2','padang','ladang','desarusak','gerbangdesa','sungai','balai','hutan','kabut','posjaga','altar','rimba','map3','ruin','ukiran','lentera','perpus','makam','kristal','prasasti','reruntuhan','map4','benteng','btgerbang','bttembok','btbarak','btkomando','bthalaman','btlapangan','map5'].map(n=>`bg_${n}.png`),'brand/fiq-studio.svg','logo.png',...faceFiles(),...['sword','bow','bowdraw','wand','shield','rune','target','arrow','spear','shield_g','kael_bow','rspear'].map(k=>`props/${k}.png`),
   ...[...Object.values(WHO),'mc_m','mc_f',...MON].map(k=>`chars/${k}.png`),
   'chars/mc_m2.png','chars/mc_f2.png','chars/mc_m_cape.png','chars/lucien_cape.png',
   ...new Set(Object.keys(CARDS).map(k=>`cards/${CARDS[k].ic||k}.png`)),
@@ -217,7 +217,7 @@ const rgOf=i=>Math.max(0,REGIONS.findIndex(r=>i>=r.from&&i<r.to));
 const stageBg=i=>REGIONS[rgOf(i)].bd||'cave';   // latar battle dan layar hasil mengikuti tema wilayah
 const rgStages=r=>STAGES.slice(REGIONS[r].from,REGIONS[r].to);
 const regStars=r=>rgStages(r).reduce((a,st)=>a+(S.stars[st.id]||[]).filter(Boolean).length,0);
-const chestsOf=r=>r===3?CHESTS4:r===2?CHESTS3:r?CHESTS2:CHESTS;
+const chestsOf=r=>r===4?CHESTS5:r===3?CHESTS4:r===2?CHESTS3:r?CHESTS2:CHESTS;
 const cid=c=>c.id!=null?c.id:c.s;
 /* kartu: level kartu menambah efek; kartu senjata (sp) tidak bisa di-upgrade */
 const cimg=k=>CARDS[k].ic||k;

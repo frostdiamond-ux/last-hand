@@ -2,7 +2,7 @@
    Kode (html/js/css): coba jaringan dulu, jatuh ke cache bila offline, jadi update selalu terambil.
    Gambar, font, dan lainnya: dari cache dulu, lalu diperbarui diam-diam di belakang.
    Naikkan VER tiap rilis supaya cache lama dibuang. */
-const VER='lh-v2.7.6';
+const VER='lh-v2.8.1';
 const CORE=['./','index.html','style.css','game.js','king.js','act.js','audio.js','cine.js','data.js','extra.js','faces.js','finale.js','fire.js','fx.js','gfx.js','items.js','rpg.js','limbs.js','lic.js','rig.js','scene.js','sprite.js','story2.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(VER).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()));

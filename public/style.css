@@ -1132,3 +1132,7 @@ button.dgs{border-color:#fff3c4;background:linear-gradient(180deg,#8a6a1e,#4a360
 .hub .lf .hud.hp{flex-wrap:wrap;width:min(100%,196px);align-self:flex-start;box-sizing:border-box;border-radius:16px;padding:4px 8px 3px 5px;row-gap:3px}
 .hub .lf .hud .pwr{flex:1 0 100%;width:100%;box-sizing:border-box;border:0;border-top:1px solid color-mix(in srgb,var(--pc) 45%,#3b4590);border-radius:0;background:transparent;box-shadow:none;padding:3px 2px 0;gap:6px}
 .hub .lf .hud .pwr .pwn{min-width:40px}.hub .lf .hud .pwr .pwn b{font-size:.95rem}
+
+.map.rg4{border-color:#6a7aa8;box-shadow:inset 0 0 0 2px rgba(255,226,150,.25);background-size:100% 100%!important}
+.map.rg4 .base{stroke:#2a2a44;stroke-width:3;opacity:.85}
+.map.rg4 .prog{stroke:#ffe9a8;stroke-width:4;filter:drop-shadow(0 0 3px rgba(232,194,90,.9))}

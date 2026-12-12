@@ -32,7 +32,11 @@ export const CARDS = {
   // Chapter 4: kartu senjata drop Wilayah 4 (Reruntuhan Kuno)
   cahaya_lentera:{n:'Cahaya Lentera',c:1,t:'sihir',d:9,st:{burn:2},sp:1,ic:'percikan'},
   bidik_cermin:{n:'Bidikan Cermin',c:1,t:'serang',d:7,st:{vuln:2},draw:1,sp:1,ic:'tembus'},
-  tebas_prasasti:{n:'Tebasan Prasasti',c:2,t:'serang',d:20,b:6,sp:1,ic:'hantam'}
+  tebas_prasasti:{n:'Tebasan Prasasti',c:2,t:'serang',d:20,b:6,sp:1,ic:'hantam'},
+  // Chapter 5: kartu senjata drop Wilayah 5 (Benteng Perbatasan)
+  sayap_elang:{n:'Sayap Elang',c:1,t:'sihir',d:10,draw:1,sp:1,ic:'badai'},
+  bidik_ordo:{n:'Bidikan Ordo',c:1,t:'serang',d:8,st:{weak:1},draw:1,sp:1,ic:'lemahkan'},
+  tebas_rahmat:{n:'Tebasan Rahmat',c:2,t:'serang',d:22,b:5,heal:6,sp:1,ic:'hujan'}
 };
 const SPN={pedang:['Tebasan Silang','Badai Bilah','Pemenggal Takdir','Tarian Seribu Bilah','Akhir Segala Duel'],panah:['Hujan Panah','Bidikan Mata','Panah Penembus','Badai Panah','Bintang Jatuh'],tongkat:['Bola Arkana','Rantai Petir','Meteor','Gerhana','Supernova']};
 const SPV={pedang:[{c:1,d:6,x:2},{c:2,d:5,x:3},{c:2,d:30},{c:2,d:6,x:5},{c:2,d:70}],panah:[{c:2,d:4,x:3},{c:1,d:14},{c:1,d:22,draw:1},{c:2,d:5,x:6},{c:2,d:60}],tongkat:[{c:1,d:12},{c:2,d:8,x:2,draw:1},{c:2,d:38},{c:2,d:30,heal:10},{c:3,d:90}]};
@@ -116,7 +120,18 @@ export const FOES={
   kristal:{n:'Golem Kristal',hp:263,pd:40,md:-25,tr:{armor:10,thorn:2},acts:[{b:18},{d:19},{d:15,st:{weak:2}},{d:25}]},
   pemuja:{n:'Pemuja Bertudung',hp:278,pd:10,md:20,tr:{grow:1,rage:1},acts:[{d:17,m:1},{d:18,m:1,st:{weak:1}},{b:12},{d:15,m:1,st:{pois:3}},{d:28,m:1}]},
   cermin:{n:'Cermin Hantu',hp:259,pd:15,md:15,tr:{swap:1,regen:5},acts:[{d:18},{d:16,m:1},{b:14},{d:22,m:1}]},
-  prasasti:{n:'Penjaga Prasasti',hp:268,pd:30,md:20,tr:{armor:10,rage:1},acts:[{d:15},{b:20,ms:{str:2}},{d:14,m:1,st:{weak:2}},{d:21,m:1},{d:33}]}
+  prasasti:{n:'Penjaga Prasasti',hp:268,pd:30,md:20,tr:{armor:10,rage:1},acts:[{d:15},{b:20,ms:{str:2}},{d:14,m:1,st:{weak:2}},{d:21,m:1},{d:33}]},
+  // Chapter 5: Benteng Perbatasan (Wilayah 5)
+  pemecah:{n:'Pemecah Gerbang',hp:300,pd:35,md:-20,tr:{rage:1,thorn:2},acts:[{b:16},{d:20},{d:17,st:{weak:1}},{d:28}]},
+  perayap:{n:'Perayap Tembok',hp:285,pd:20,md:-10,tr:{armor:8},acts:[{d:17},{b:12},{d:15,st:{pois:3}},{d:24}]},
+  penombak:{n:'Penombak Batu',hp:280,pd:25,md:-15,tr:{armor:8,grow:1},acts:[{d:18},{d:18},{b:12},{d:27}]},
+  elang:{n:'Elang Batu',hp:262,pd:-10,md:25,tr:{regen:5,grow:1},acts:[{d:17,m:1},{d:15,m:1,st:{weak:1}},{b:10},{d:24,m:1}]},
+  pelontar:{n:'Pelontar Retak',hp:270,pd:30,md:-20,tr:{thorn:2,armor:6},acts:[{b:14},{d:21},{d:16,st:{weak:1}},{d:27}]},
+  anjingbatu:{n:'Anjing Pecahan',hp:268,pd:5,md:10,tr:{rage:1,grow:1},acts:[{d:18},{d:18},{b:10},{d:26}]},
+  apiroh:{n:'Api Penjaga',hp:300,pd:-20,md:30,tr:{regen:6},acts:[{d:18,m:1},{d:15,m:1,st:{weak:1}},{b:12},{d:26,m:1}]},
+  boneka:{n:'Boneka Benang',hp:256,pd:15,md:15,tr:{swap:1,regen:5},acts:[{d:18},{d:16,m:1},{b:14},{d:22,m:1,st:{weak:1}}]},
+  pengikut:{n:'Pengikut Ordo',hp:270,pd:15,md:20,tr:{grow:1,rage:1},acts:[{d:17,m:1},{d:18,m:1,st:{weak:1}},{b:12},{d:15,m:1,st:{pois:3}},{d:28,m:1}]},
+  ksatria:{n:'Ksatria Rahmat',hp:275,pd:30,md:25,tr:{armor:10,rage:1},acts:[{d:16},{b:22,ms:{str:2}},{d:15,m:1,st:{weak:2}},{d:22,m:1},{d:35}]}
 };
 // Chest bintang per wilayah: s = total bintang, g = emas, d = diamond, b = Batu Asah
 export const CHESTS=[{s:6,g:150,d:15,b:2,r:1},{s:12,g:300,d:25,b:3,r:2},{s:18,g:500,d:40,b:5,r:3},{s:24,g:800,d:60,b:6,r:4},{s:30,g:1500,d:120,b:10,r:6}];
@@ -135,12 +150,16 @@ CHESTS3.forEach(c=>c.id='r3:'+c.s);
 // v2.7: chest bintang Wilayah 4 (Reruntuhan Kuno)
 export const CHESTS4=[{s:6,g:380,d:26,b:5,r:1},{s:12,g:700,d:40,b:6,r:2},{s:18,g:1050,d:65,b:8,r:3},{s:24,g:1600,d:100,b:11,r:4},{s:30,g:2800,d:200,b:16,r:6}];
 CHESTS4.forEach(c=>c.id='r4:'+c.s);
+// v2.8: chest bintang Wilayah 5 (Benteng Perbatasan)
+export const CHESTS5=[{s:6,g:440,d:30,b:6,r:1},{s:12,g:800,d:46,b:7,r:2},{s:18,g:1200,d:75,b:9,r:3},{s:24,g:1850,d:115,b:12,r:4},{s:30,g:3200,d:230,b:18,r:6}];
+CHESTS5.forEach(c=>c.id='r5:'+c.s);
 // Daftar wilayah. from/to = indeks stage global di STAGES (to tidak ikut). need = stage yang harus selesai untuk membuka wilayah.
 export const REGIONS=[
   {n:'Wilayah 1: Gua Sunyi',bg:'map',from:0,to:10,need:0},
   {n:'Wilayah 2: Desa Perbatasan',bg:'map2',bd:'padang',from:10,to:20,need:10},
   {n:'Wilayah 3: Hutan Kabut',bg:'map3',bd:'rimba',from:20,to:30,need:20},
-  {n:'Wilayah 4: Reruntuhan Kuno',bg:'map4',bd:'reruntuhan',from:30,to:40,need:30}
+  {n:'Wilayah 4: Reruntuhan Kuno',bg:'map4',bd:'reruntuhan',from:30,to:40,need:30},
+  {n:'Wilayah 5: Benteng Perbatasan',bg:'map5',bd:'benteng',from:40,to:50,need:40}
 ];
 // p = posisi ikon di peta (persen x, y). drop = item pertama kali menang.
 export const STAGES=[
@@ -190,7 +209,18 @@ export const STAGES=[
   {id:'kristal',n:'Ruang Kristal',star:[['turns',14],['hp',45]],dia:7,gold:148,exp:90,p:[62,68],rg:3,drop:'zirah_kristal'},
   {id:'pemuja',n:'Ruang Ritual',star:[['turns',12],['taken',190]],dia:8,gold:152,exp:92,p:[71,34],rg:3,drop:'celana_pemuja'},
   {id:'cermin',n:'Ruang Cermin',star:[['turns',13],['hp',45]],dia:8,gold:156,exp:94,p:[80,66],rg:3,drop:'busur_cermin'},
-  {id:'prasasti',n:'Ruang Prasasti',star:[['turns',16],['taken',300]],dia:18,gold:260,exp:140,boss:true,p:[91,40],rg:3,drop:'pedang_prasasti'}
+  {id:'prasasti',n:'Ruang Prasasti',star:[['turns',16],['taken',300]],dia:18,gold:260,exp:140,boss:true,p:[91,40],rg:3,drop:'pedang_prasasti'},
+  // ---- Chapter 5: Benteng Terakhir (rg:4). Cerita di story2.js (PRE, POST). ----
+  {id:'pemecah',n:'Gerbang Benteng',star:[['turns',11],['hp',60]],dia:7,gold:164,exp:98,p:[8,66],rg:4,drop:'sarung_perayap'},
+  {id:'perayap',n:'Tembok Utara',star:[['turns',12],['taken',170]],dia:7,gold:168,exp:100,p:[17,34],rg:4,drop:'helm_prajurit'},
+  {id:'penombak',n:'Menara Jaga',star:[['turns',12],['hp',50]],dia:7,gold:172,exp:102,p:[26,68],rg:4,drop:'cincin_panji'},
+  {id:'elang',n:'Atap Barak',star:[['turns',12],['taken',180]],dia:8,gold:176,exp:104,p:[35,36],rg:4,drop:'tongkat_elang'},
+  {id:'pelontar',n:'Halaman Latihan',star:[['turns',13],['hp',50]],dia:8,gold:180,exp:106,p:[44,66],rg:4,drop:'sabuk_komandan'},
+  {id:'anjingbatu',n:'Gudang Senjata',star:[['turns',12],['taken',190]],dia:8,gold:184,exp:108,p:[53,32],rg:4,drop:'sepatu_penjaga'},
+  {id:'apiroh',n:'Ruang Komando',star:[['turns',14],['hp',45]],dia:8,gold:188,exp:110,p:[62,68],rg:4,drop:'zirah_benteng'},
+  {id:'boneka',n:'Ruang Catatan',star:[['turns',13],['taken',200]],dia:9,gold:192,exp:112,p:[71,34],rg:4,drop:'celana_benang'},
+  {id:'pengikut',n:'Gerbang Selatan',star:[['turns',13],['hp',45]],dia:9,gold:196,exp:114,p:[80,66],rg:4,drop:'busur_ordo'},
+  {id:'ksatria',n:'Lapangan Benteng',star:[['turns',16],['taken',320]],dia:20,gold:300,exp:160,boss:true,p:[91,40],rg:4,drop:'pedang_rahmat'}
 ];
 // Cerita. [pembicara, teks]; null = narasi.
 export const PROLOG=[
@@ -507,7 +537,17 @@ export const FOEFX={
   kristal:{a:['golemslam','Hantaman Kristal'],b:['edome','Kulit Kristal']},
   pemuja:{a:['spore','Bola Ritual'],b:['edome','Jubah Gelap']},
   cermin:{a:['slash','Cakar Pantulan'],b:['edome','Pecahan Kaca']},
-  prasasti:{a:['golemslam','Hantaman Prasasti'],b:['edome','Lempeng Batu']}
+  prasasti:{a:['golemslam','Hantaman Prasasti'],b:['edome','Lempeng Batu']},
+  pemecah:{a:['golemslam','Tanduk Pendobrak'],b:['edome','Kulit Batu']},
+  perayap:{a:['web','Cakar Dinding'],b:['edome','Menempel']},
+  penombak:{a:['spearstab','Tusukan Tombak Batu'],b:['edome','Perisai Batu']},
+  elang:{a:['bite','Cakar Elang Batu'],b:['edome','Mengepak']},
+  pelontar:{a:['golemslam','Lontaran Batu'],b:['edome','Lengan Retak']},
+  anjingbatu:{a:['bite','Gigitan Pecahan'],b:['edome','Kulit Batu']},
+  apiroh:{a:['spore','Semburan Api Roh'],b:['edome','Meredup']},
+  boneka:{a:['slash','Cakar Kayu'],b:['edome','Menarik Benang']},
+  pengikut:{a:['spore','Bola Cahaya Ordo'],b:['edome','Jubah Putih']},
+  ksatria:{a:['slash','Tebasan Rahmat'],b:['edome','Perisai Cahaya']}
 };
 
 // Combine kartu: [bahan1, bahan2, hasil, elemen, warna]. Tambah resep chapter berikutnya di sini.
@@ -583,7 +623,7 @@ STAGES.forEach((s,i)=>{
 });
 SHOPP.forEach(p=>{for(const k in p)p[k]=Math.round(p[k]*1.5)});
 FORGE.forEach(c=>{if(c)for(const k in c)c[k]=Math.round(c[k]*1.4)});
-CHESTS.forEach(c=>{c.g=Math.round(c.g*.8)});CHESTS2.forEach(c=>{c.g=Math.round(c.g*.8)});CHESTS3.forEach(c=>{c.g=Math.round(c.g*.8)});CHESTS4.forEach(c=>{c.g=Math.round(c.g*.8)});
+CHESTS.forEach(c=>{c.g=Math.round(c.g*.8)});CHESTS2.forEach(c=>{c.g=Math.round(c.g*.8)});CHESTS3.forEach(c=>{c.g=Math.round(c.g*.8)});CHESTS4.forEach(c=>{c.g=Math.round(c.g*.8)});CHESTS5.forEach(c=>{c.g=Math.round(c.g*.8)});
 
 /* ---------- v1.9: sifat musuh (FOES[x].tr) ---------- */
 // v: teks ringkas pada lencana. t: penjelasan saat lencana diketuk (n = angkanya). gl: kunci ikon (lihat GL di game.js)
@@ -644,8 +684,8 @@ export const REKAN={eira:{n:'Eira',card:'eira_hujan',ef:['buru',15],st:{crit:7,p
    Dasar: tools/sim/tune274.mjs (pemain progres alami, tanpa bonus Resonansi/rekan/penguatan tinggi).
    Hasil simulasi: stage biasa menang 90-100% dengan sisa HP 15-35% (sebelumnya sisa 35-70%), bos Wilayah 2-4 menang 35-50% (sebelumnya 68-78%).
    Pemain sungguhan lebih kuat dari simulator, jadi angka ini tetap terasa menantang tapi adil. */
-const HPK=[1.06,1.08,1.10,1.12],DMK=[1.05,1.06,1.08,1.10];   // pengali HP dan damage musuh per wilayah
-const OVR={1:[1.15,1.1],2:[1.15,1.1],3:[1.12,1.08],4:[1.12,1.08],6:[1.1,1.06],5:[1.06,1.05],9:[1,1],10:[1.05,1.05],18:[1.03,1.02],19:[1.02,1.02],20:[1.02,1.02],30:[1.03,1.03],40:[1.03,1.02]};   // nomor stage -> [HP, damage]; stage lonjakan dan bos
+const HPK=[1.06,1.08,1.10,1.12,1.14],DMK=[1.05,1.06,1.08,1.10,1.12];   // pengali HP dan damage musuh per wilayah
+const OVR={1:[1.15,1.1],2:[1.15,1.1],3:[1.12,1.08],4:[1.12,1.08],6:[1.1,1.06],5:[1.06,1.05],9:[1,1],10:[1.05,1.05],18:[1.03,1.02],19:[1.02,1.02],20:[1.02,1.02],30:[1.03,1.03],40:[1.03,1.02],41:[1,.98],42:[1.11,1.09],43:[1.08,1.06],45:[1.08,1.06]};   // nomor stage -> [HP, damage]; stage lonjakan dan bos
 STAGES.forEach((s,i)=>{
   const f=FOES[s.id],o=OVR[i+1]||[HPK[i/10|0],DMK[i/10|0]];
   f.hp=Math.round(f.hp*o[0]);
@@ -656,6 +696,6 @@ STAGES.forEach((s,i)=>{
   // bintang lebih ketat: batas damage diterima 8% lebih kecil, sisa HP minimal +3 poin
   s.star=s.star.map(([k,v])=>k==='taken'?[k,Math.round(v*.92)]:k==='hp'?[k,Math.min(85,v+3)]:[k,v]);
 });
-[CHESTS,CHESTS2,CHESTS3,CHESTS4].forEach(L=>L.forEach(c=>{c.g=Math.round(c.g*.85);c.d=Math.round(c.d*.9)}));
+[CHESTS,CHESTS2,CHESTS3,CHESTS4,CHESTS5].forEach(L=>L.forEach(c=>{c.g=Math.round(c.g*.85);c.d=Math.round(c.d*.9)}));
 SHOPP.forEach(p=>{for(const k in p)p[k]=Math.round(p[k]*1.25)});
 FORGE.forEach(c=>{if(c)for(const k in c)c[k]=Math.round(c[k]*1.25)});

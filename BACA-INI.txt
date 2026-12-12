@@ -1,4 +1,4 @@
-LAST HAND OF THE DEMON KING - v2.7.6
+LAST HAND OF THE DEMON KING - v2.8.1
 ====================================
 
 ATURAN UPDATE (wajib tiap rilis)
@@ -7,6 +7,8 @@ ATURAN UPDATE (wajib tiap rilis)
 - Tulis CATATAN-vX_Y.md dan tambahkan satu baris di "Isi rilis ini" di bawah.
 
 Isi rilis ini
+- v2.8.1: Ksatria Rahmat beranimasi (lengan dan pedang), efek 3 kartu senjata Chapter 5, gambar objek baru di dialog. Lihat CATATAN-v2_8_1.md.
+- v2.8.0: Chapter 5 (Wilayah 5, stage 41-50). Lihat CATATAN-v2_8_0.md.
 - v2.7.6: duplikat kartu Lv Maks otomatis terjual, titik merah Dek hanya untuk kartu yang dipakai, perk bintang 18 aktif untuk semua atribut yang mencapai 18. Lihat CATATAN-v2_7_6.md.
 - v2.7.5: kartu Power pindah ke profil menu utama; dek dan equipment terpasang tidak ikut disortir; pose Takdir Patah digambar ulang (pedang besar, utuh); animasi splash Immortal MC cowok; Jerat Pemburu Kael jadi panah berlingkaran. Dites headless Chromium. Lihat CATATAN-v2_7_5.md.
 - v2.7.4: kesulitan musuh/bos naik per wilayah, ekonomi diperketat (hadiah turun, biaya naik), lambang kartu Immortal dihapus dari splash, rambut MC cewek (setelah diasingkan) digambar ulang dan rambut kiri disamakan dengan kanan, kartu Power visual di profil. Lihat CATATAN-v2_7_4.md.
