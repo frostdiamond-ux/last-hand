@@ -1,0 +1,50 @@
+LAST HAND OF THE DEMON KING - v2.7.6
+====================================
+
+ATURAN UPDATE (wajib tiap rilis)
+- Tambahkan entri versi baru di paling atas Log Update: konstanta LOG di public/extra.js (tampil di menu Log).
+- Naikkan VER di public/game.js dan VER di public/sw.js (contoh lh-v1.3).
+- Tulis CATATAN-vX_Y.md dan tambahkan satu baris di "Isi rilis ini" di bawah.
+
+Isi rilis ini
+- v2.7.6: duplikat kartu Lv Maks otomatis terjual, titik merah Dek hanya untuk kartu yang dipakai, perk bintang 18 aktif untuk semua atribut yang mencapai 18. Lihat CATATAN-v2_7_6.md.
+- v2.7.5: kartu Power pindah ke profil menu utama; dek dan equipment terpasang tidak ikut disortir; pose Takdir Patah digambar ulang (pedang besar, utuh); animasi splash Immortal MC cowok; Jerat Pemburu Kael jadi panah berlingkaran. Dites headless Chromium. Lihat CATATAN-v2_7_5.md.
+- v2.7.4: kesulitan musuh/bos naik per wilayah, ekonomi diperketat (hadiah turun, biaya naik), lambang kartu Immortal dihapus dari splash, rambut MC cewek (setelah diasingkan) digambar ulang dan rambut kiri disamakan dengan kanan, kartu Power visual di profil. Lihat CATATAN-v2_7_4.md.
+- v2.7.2: titik merah kartu hanya bila bisa di-upgrade (duplikat cukup), titik merah Combine, perlengkapan, Karakter, dan Ransel; panel info stage selalu di kanan; rambut depan Mira dihapus; rambut MC cewek bangsawan disamakan dengan versi santai. Dites headless Chromium. Lihat CATATAN-v2_7_2.md.
+- v2.7.1: tab Stat Karakter tanpa teks efek dan set, kelengkapan set jadi bar, Penjaga Hutan (stage 30) bertombak yang digenggam lengan bersendi. Dites headless Chromium. Lihat CATATAN-v2_7_1.md.
+- v2.7.0: Chapter 4, Reruntuhan yang Berbisik. Wilayah 4 (stage 31-40), Mira bergabung, 10 musuh, 10 item, 3 kartu senjata, 2 pilihan baru. Lihat CATATAN-v2_7_0.md.
+- v2.6.0: ikon tiket, kartu ringkas (chip), kotak rencana musuh, teks dungeon dihapus, ikon+efek 6 kartu Combine, rarity kartu 6 tingkat. Lihat CATATAN-v2_6_0.md.
+- v2.5.0: material baru Rune Peleburan, Combine kartu butuh bahan Lv5 + 2 Rune Peleburan, 6 resep baru, jumlah rune di header Dek/Combine/Karakter, tab Efek di Ransel. Dites headless Chromium. Lihat CATATAN-v2_5_0.md.
+- v2.4.0: fix arah hadap Rusa dan Serigala Kabut, latar dan nama wilayah di layar hasil stage, kartu skill hanya dari Dungeon Skill (Level 1-3, peluang rarity naik per level), duplikat kartu jadi salinan untuk upgrade, Dungeon Batu & Rune digabung. Dites headless Chromium. Lihat CATATAN-v2_4_0.md.
+- v2.3.1: batas 3 kartu per giliran dari cincin energi dimatikan (flag RING_CAP di items.js), lengan bersendi untuk Eira dan Kael. Lihat CATATAN-v2_3_1.md.
+- v2.3.0: Chapter 3 Hutan Tanpa Arah, Wilayah 3 (10 stage), Kael bergabung, peta + latar layar peta baru, 11 ilustrasi benda baru di percakapan. Dites headless Chromium. Lihat CATATAN-v2_3_0.md.
+- v2.2.2: peta Wilayah 2 baru + latar layar peta baru, objek/tokoh di layar pilihan, perbaikan balon emote dan crash fire.js. Sudah dites headless Chromium (stage 11-20, 4 layar pilihan). Lihat CATATAN-v2_2_1.md.
+- v2.2.0: Wilayah 2 jadi 10 stage (4 stage, 4 musuh, 4 item, 1 kartu senjata, 2 latar baru), chest bintang 30, migrasi save v2.1. BELUM DITES di browser. Lihat CATATAN-v2_2_0.md.
+- v2.0.1: Tekad Terakhir juga memicu saat mati karena kartu yang melukai diri. Diuji headless: serangan musuh, racun, bakar, kartu self-damage, kematian kedua (kalah), tangan 6 kartu di 568 sampai 900px. Lihat CATATAN-v2_0_1.md.
+- v2.0: stat acak, Set, dan Efek Khusus pada perlengkapan; perk atribut (ambang 6/12/18, Spesialis, Seimbang); tempa pilih set, gulung ulang. Lihat CATATAN-v2_0.md.
+- v1.9: Resonansi Dek dan Kombo Silang (sinergi kartu), sifat khusus musuh (Zirah, Mengamuk, Regenerasi, Duri, Menguat, Wujud Ganda). Lihat CATATAN-v1_9.md.
+- v1.8: titik merah Tempa dan Kartu dipersempit, material baru Serpihan Rune untuk upgrade kartu Skill Weapon (sumber: Dungeon Rune, bos, chest bintang, toko), damage Sihir berwarna ungu. Lihat CATATAN-v1_8.md.
+- v1.7: retexture semua perlengkapan. Tiap item punya gambar sendiri sesuai nama (82 gambar: 70 item tier dan 12 item cerita). Generator: tools/gen_items.py. Lihat CATATAN-v1_7.md.
+- v1.6: sistem atribut (STR, INT, VIT, AGI, DEX), damage Fisik dan Sihir, DEF Fisik dan Sihir untuk pemain dan musuh, statistik Tembus dan Hisap Darah, perlengkapan diseimbangkan ulang lewat simulator (tools/sim). Lihat CATATAN-v1_6.md.
+- v1.5: tata letak battle dirapikan, Auto di atas Akhiri giliran, Dek Skill Weapon, statistik baru perlengkapan. Lihat CATATAN-v1_5.md.
+- v1.3: iklan hadiah baru (Bangkit saat kalah, AFK 12 jam, Peti Biasa gratis ke-4, ganti quest, paket Bebas Iklan), masuk tambahan Dungeon 2 per hari. Lihat CATATAN-v1_3.md.
+- v1.2: Dungeon 3 masuk gratis per hari + iklan masuk tambahan, duel prolog Malzereth di puncak gunung. Lihat CATATAN-v1_2.md.
+- v1.1: auto-battle, daftar tumpukan, tooltip kata kunci, preview damage, tombol Gandakan di layar hasil, label iklan jujur. Lihat CATATAN-v1_1.md.
+- v0.9y: Stage 10, Golem bisa mati dan MC bisa kalah. Raja Iblis muncul lewat cut scene setelah Golem kalah. Lihat CATATAN-v09y.md.
+- Prolog dan Chapter 1 ditulis ulang mengikuti "Naskah Revisi 10 Chapter".
+- Tanpa adik perempuan. Hanya kakak (Lucien).
+- Narasi dan montase: hanya latar fade in/out. Karakter tampil dan beranimasi saat percakapan dan latihan.
+- 9 latar baru: jalan, singgasana, alun, asterfall, simbol, taman, latihan, balkon, kembang.
+- Teks Tentang dan Log Update sudah diperbarui.
+- Layar Karakter: lengan tampil, panel nama/Lv/EXP/statistik dirapikan, kotak equipment lebih jelas.
+- Battle: info di samping bulatan energi 3/3 jadi chip berikon (Sisa jadi blok, Tarik, Buang, Habis).
+
+Catatan lengkap: CATATAN-v09x.md
+Generator latar baru: tools/gen_bg_prolog.py (butuh python3 + playwright + chromium)
+
+Cara menjalankan
+- Taruh folder "public" di hosting (Firebase, lihat firebase.json) atau buka lewat server lokal,
+  misalnya: cd public && python3 -m http.server 8000, lalu buka http://localhost:8000
+
+Belum dikerjakan
+- Chapter 4 sampai 10. Di Chapter 7, bagian "Adik yang masih percaya" nanti diganti ke Lucien.
